@@ -1,12 +1,11 @@
 ## Interface: 16001
-## Title: QuestJunkSweeper
+## Title: QuestJunkSweeper (patched)
 ## IconTexture: Interface\AddOns\QuestJunkSweeper\icon
 ## Notes: QuestJunkSweeper: Conservative quest-item hints for WoW: Forever. Not affiliated with Blizzard Entertainment.
 ## Notes-deDE: QuestJunkSweeper: Vorsichtige Hinweise zu Questgegenständen für WoW: Forever. Nicht mit Blizzard Entertainment verbunden.
 ## Author: QuestJunkSweeper contributors
-## Version: 0.5.2
+## Version: 0.5.2-patched.1
 ## X-License: GPL-3.0-only
-## X-Curse-Project-ID: 1799338
 ## SavedVariablesPerCharacter: QJSOptions
 Locale.lua
 ItemTooltipHints.lua
