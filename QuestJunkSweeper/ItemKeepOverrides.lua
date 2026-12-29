@@ -2,6 +2,10 @@ local _, Q = ...
 
 -- Explicit owner decisions: protect these items, never add quest links.
 Q.ItemKeepOverrides = {
+    -- LOCAL PATCH (db-links)
+    [11078] = { source = "Blackrock Depths vault", owner = "local" }, -- Relic Coffer Key
+    [21986] = { source = "Blackrock Depths arena", owner = "local" }, -- Banner of Provocation
+
     -- LOCAL PATCH (item-fixes)
     [17191] = { source = "Maraudon portal", owner = "local" }, -- Scepter of Celebras
     [276561] = { source = "https://wowfwiki.com/wiki/Black_Tome", owner = "local" }, -- Black Tome
