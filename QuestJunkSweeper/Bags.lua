@@ -1273,6 +1273,17 @@ function Q.InstallBagIntegrations()
             Bind(button, "LiteBag", ParentSlot)
         end)
     end
+    -- LOCAL PATCH (bagnon-lag): bind Bagnon's own item buttons instead of
+    -- walking every UI frame (EnumerateFrames) each time the bags open.
+    local bagnonItem = Q.Table(Field(Q.Table(Bagnon), "ContainerItem"))
+    if bagnonItem and not installed.bagnon and type(Field(bagnonItem, "Update")) == "function" then
+        installed.bagnon = pcall(hooksecurefunc, bagnonItem, "Update", function(button)
+            if readers[button] then Q.ScheduleBags(); return end
+            local bag = Q.Number(Field(button, "bag"), true)
+            if not bag or bag > Q.LastBag() then return end
+            Bind(button, "Bagnon", function(b) return Field(b, "bag"), Method(b, "GetID") end)
+        end)
+    end
     local td = Q.Table(tdBag2)
     if td and not installed.td and type(Field(td, "RegisterPlugin")) == "function" then
         local function Item(button)
@@ -1362,14 +1373,14 @@ GenericNeeded = function()
     -- Native containers need no generic enumeration. A loaded generic provider,
     -- failed API registration or discovered generic source enables fallback.
     local apiOnly = {BetterBags=installed.better, AdiBags=installed.adi,
-        Baganator=installed.bgr, EllesmereUIBags=installed.eui}
+        Baganator=installed.bgr, EllesmereUIBags=installed.eui, Bagnon=installed.bagnon}
     for _, addon in ipairs(bagAddons) do
         if not apiOnly[addon] and Loaded(addon) then return true end
     end
     for button in pairs(candidates) do
         if not readers[button] and not nativeContainers[button] then return true end
     end
-    if installed.better or installed.adi or installed.bgr or installed.eui then return false end
+    if installed.better or installed.adi or installed.bgr or installed.eui or installed.bagnon then return false end
     -- The catalog is not an allowlist. With no registered API provider and
     -- no visible native container, an unknown replacement needs discovery.
     return not NativeBagsVisible()
