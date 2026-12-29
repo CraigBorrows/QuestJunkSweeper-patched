@@ -11,12 +11,15 @@ local _, Q = ...
 -- Maintained and live protection still applies to every condition.
 -- source documents the evidence; owner links the explicit per-item confirmation.
 Q.ItemObsoleteOverrides = {
+    -- LOCAL PATCH (item-fixes)
+    -- Bethor's Potion: only counters Thule Ravenclaw's hex; done after Assault on Fenris Isle.
+    [3251] = { when = "completed", quest = 442, source = "https://warcraft.wiki.gg/wiki/Bethor%27s_Potion", owner = "local" },
     -- Owner-bestaetigt keine Funktion; Evidenzverdikt UNKLAR (Owner-Ausnahme, Issue 185).
     [3711] = { when = "always", source = "https://www.wowhead.com/forever/item=3711/belamoores-research-journal", owner = "https://forgejo.speakspeak.net/helmet/wow-QuestJunkSweeper/issues/186#issuecomment-50034" },
     -- Translated Letter: reward from quest 252; confirmed safe after completion.
     [3248] = { when = "completed", quest = 252, source = "https://www.wowhead.com/forever/item=3248", owner = "https://forgejo.speakspeak.net/helmet/wow-QuestJunkSweeper/issues/110#issuecomment-33469" },
     -- Skonk's List: provided by quest 79677; confirmed safe after acceptance.
-    [283389] = { when = "accepted", quest = 79677, source = "https://www.wowhead.com/forever/item=283389", owner = "https://forgejo.speakspeak.net/helmet/wow-QuestJunkSweeper/issues/110#issuecomment-33469" },
+    -- disabled locally: [283389] = { when = "accepted", quest = 79677, source = "https://www.wowhead.com/forever/item=283389", owner = "https://forgejo.speakspeak.net/helmet/wow-QuestJunkSweeper/issues/110#issuecomment-33469" },
     -- Crystal Pylon User's Manual: reward from quest 4321 (Making Sense of It); confirmed safe after completion.
     [11482] = { when = "completed", quest = 4321, source = "https://www.wowhead.com/forever/item=11482", owner = "https://forgejo.speakspeak.net/helmet/wow-QuestJunkSweeper/issues/147#issuecomment-38307" },
     -- Lost Shipping Crate: provided for four alternative quests of which only one can be completed; confirmed safe after completing any one of them.

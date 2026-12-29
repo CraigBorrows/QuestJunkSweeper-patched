@@ -2,6 +2,9 @@ local _, Q = ...
 
 -- Explicit owner decisions: protect these items, never add quest links.
 Q.ItemKeepOverrides = {
+    -- LOCAL PATCH (item-fixes)
+    [17191] = { source = "Maraudon portal", owner = "local" }, -- Scepter of Celebras
+    [276561] = { source = "https://wowfwiki.com/wiki/Black_Tome", owner = "local" }, -- Black Tome
     -- Rune of Opening
     [3745] = { source = "https://www.wowhead.com/forever/item=3745", owner = "https://forgejo.speakspeak.net/helmet/wow-QuestJunkSweeper/issues/156#issuecomment-41746" },
     -- Goblin Transponder
